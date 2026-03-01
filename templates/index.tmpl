@@ -1,0 +1,53 @@
+{{define "index.tmpl"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+</head>
+<body>
+  <main class="page">
+    <header>
+      {{template "page_nav.tmpl" .}}
+    </header>
+
+    <div class="search-bar">
+      <input
+        type="search"
+        name="q"
+        placeholder="Search titles and URLs"
+        hx-get="/pages/{{.ActivePage.ID}}/search"
+        hx-trigger="keyup changed delay:300ms, search"
+        hx-target="#link-list"
+        hx-swap="innerHTML"
+        autocomplete="off"
+        {{if .Query}}value="{{.Query}}"{{end}}
+      >
+      <div class="search-bar-actions">
+        <button
+          class="btn icon-btn"
+          hx-get="/pages/{{.ActivePage.ID}}/links/new"
+          hx-target="#link-form-slot"
+          hx-swap="innerHTML"
+          type="button"
+          aria-label="Add link"
+          title="Add link"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14"/>
+            <path d="M5 12h14"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="link-list">
+      {{template "link_list.tmpl" .}}
+    </div>
+  </main>
+</body>
+</html>
+{{end}}

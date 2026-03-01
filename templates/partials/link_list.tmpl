@@ -1,0 +1,10 @@
+{{define "link_list.tmpl"}}
+<div id="link-form-slot"></div>
+<div class="list">
+  {{range .Links}}
+    {{template "link_card.tmpl" .}}
+  {{else}}
+    <div class="empty-state">No links.</div>
+  {{end}}
+</div>
+{{end}}

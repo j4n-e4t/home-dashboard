@@ -1,0 +1,34 @@
+{{define "link_form.tmpl"}}
+<form
+  class="edit-item"
+  hx-post="/pages/{{.PageID}}/links"
+  hx-target="#link-list"
+  hx-swap="innerHTML"
+>
+  <label>
+    <span>Title</span>
+    <input type="text" name="name" placeholder="Grafana" required>
+  </label>
+
+  <label>
+    <span>URL</span>
+    <input type="url" name="url" placeholder="http://grafana.local:3000" required>
+  </label>
+
+  <label>
+    <span>Icon URL</span>
+    <input type="url" name="icon_url" placeholder="https://example.com/icon.png">
+  </label>
+
+  <div class="item-actions">
+    <button class="btn" type="submit">Create</button>
+    <button
+      class="btn"
+      hx-get="/pages/{{.PageID}}/search"
+      hx-target="#link-list"
+      hx-swap="innerHTML"
+      type="button"
+    >Cancel</button>
+  </div>
+</form>
+{{end}}

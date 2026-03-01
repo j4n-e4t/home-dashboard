@@ -1,0 +1,23 @@
+{{define "page_edit.tmpl"}}
+<nav class="page-nav" id="page-nav">
+  <ul class="nav-list">
+    {{range .Pages}}
+    <li class="nav-item{{if eq .ID $.ActivePage.ID}} active{{end}}">
+      <a href="/pages/{{.ID}}">{{.Name}}</a>
+    </li>
+    {{end}}
+  </ul>
+  <form
+    class="page-edit-form"
+    hx-put="/pages/{{.ActivePage.ID}}"
+    hx-target="#page-nav"
+    hx-swap="outerHTML"
+  >
+    <input type="text" name="name" value="{{.ActivePage.Name}}" required autofocus>
+    <div class="item-actions">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn" href="/pages/{{.ActivePage.ID}}">Cancel</a>
+    </div>
+  </form>
+</nav>
+{{end}}

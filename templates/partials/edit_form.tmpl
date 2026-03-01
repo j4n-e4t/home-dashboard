@@ -1,0 +1,35 @@
+{{define "edit_form.tmpl"}}
+<form
+  class="edit-item"
+  id="card-{{.ID}}"
+  hx-put="/links/{{.ID}}"
+  hx-target="#card-{{.ID}}"
+  hx-swap="outerHTML"
+>
+  <label>
+    <span>Title</span>
+    <input type="text" name="name" value="{{.Name}}" required>
+  </label>
+
+  <label>
+    <span>URL</span>
+    <input type="url" name="url" value="{{.Url}}" required>
+  </label>
+
+  <label>
+    <span>Icon URL</span>
+    <input type="url" name="icon_url" value="{{.IconUrl}}">
+  </label>
+
+  <div class="item-actions">
+    <button class="btn" type="submit">Save</button>
+    <button
+      class="btn"
+      hx-get="/links/{{.ID}}"
+      hx-target="#card-{{.ID}}"
+      hx-swap="outerHTML"
+      type="button"
+    >Cancel</button>
+  </div>
+</form>
+{{end}}
